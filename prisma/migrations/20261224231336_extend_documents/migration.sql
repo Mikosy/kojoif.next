@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE `document` ADD COLUMN `contentType` VARCHAR(191) NOT NULL DEFAULT 'application/pdf',
+    ADD COLUMN `kind` ENUM('AGREEMENT', 'NOTICE', 'OTHER') NOT NULL DEFAULT 'AGREEMENT',
+    ADD COLUMN `sharedWithTenant` BOOLEAN NOT NULL DEFAULT true,
+    ADD COLUMN `sizeBytes` INTEGER NOT NULL DEFAULT 0;

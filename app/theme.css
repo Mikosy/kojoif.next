@@ -1,0 +1,48 @@
+:root {
+  --k-ink: #0e2f33;
+  --k-primary: #17575c;
+  --k-primary-hover: #12474b;
+  --k-on-primary: #ffffff;
+  --k-brand: #9fcace;
+  --k-brand-soft: #e3f0f1;
+  --k-surface: #eef3f0;
+  --k-cream: #fbfcf6;
+  --k-frame: #0c2a2d;
+  --k-warm: #f29e4c;
+  --k-peach: #f8d5cb;
+  --k-sand: #f6e7c3;
+  --k-mint: #d5ebe1;
+  --k-sky: #c9dde3;
+  --k-radius: 1rem;
+
+  /* Dashboard surfaces (switch with the theme) */
+  --k-bg: #ffffff;
+  --k-card: #ffffff;
+}
+
+/* Dark: the page becomes the primary teal, cards go darker, buttons go light. */
+[data-theme="dark"] {
+  --k-ink: #eaf4f4;
+  --k-primary: #9fcace;
+  --k-primary-hover: #b4d9dc;
+  --k-on-primary: #0e2f33;
+  --k-brand-soft: rgb(159 202 206 / 0.14);
+  --k-frame: #0a2c2f;
+  --k-bg: #17575c;
+  --k-card: #0f3f43;
+}
+
+/* Faint house pattern behind everything. Raise or lower opacity to taste. */
+.k-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-size: 64px 64px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%230e2f33' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M8 22 16 15 24 22V31H8Z'/%3E%3Cpath d='M40 54 48 47 56 54V63H40Z'/%3E%3Ccircle cx='48' cy='16' r='1.6'/%3E%3Ccircle cx='16' cy='48' r='1.6'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .k-pattern {
+  filter: invert(1);
+  opacity: 0.08;
+}

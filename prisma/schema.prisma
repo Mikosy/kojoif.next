@@ -1,0 +1,375 @@
+// Source of truth. The Postgres copy is generated: never edit it by hand.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  OWNER
+  MANAGER
+}
+enum UnitStatus {
+  VACANT
+  RESERVED
+  OCCUPIED
+  UNAVAILABLE
+}
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+enum LeaseStatus {
+  DRAFT
+  AWAITING_PAYMENT
+  ACTIVE
+  ENDED
+  TERMINATED
+}
+enum Frequency {
+  MONTHLY
+  QUARTERLY
+  YEARLY
+}
+enum ChargeStatus {
+  DUE
+  PARTIAL
+  PAID
+  VOID
+}
+enum PaymentMethod {
+  ONLINE
+  TRANSFER_PROOF
+  CASH
+}
+enum PaymentStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+}
+enum FaultCause {
+  NOT_TENANT
+  TENANT
+  UNSURE
+}
+enum DocumentKind {
+  AGREEMENT
+  NOTICE
+  OTHER
+}
+enum RepairStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id            String       @id @default(cuid())
+  name          String
+  email         String       @unique
+  emailVerified Boolean      @default(false)
+  image         String?      @db.Text
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  memberships   Membership[]
+  tenancies     Tenant[]
+  notifications Notification[]
+  pushSubscriptions PushSubscription[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?  @db.Text
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id @default(cuid())
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?   @db.Text
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id @default(cuid())
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+}
+
+model Landlord {
+  id         String       @id @default(cuid())
+  name       String
+  slug       String       @unique
+  createdAt  DateTime     @default(now())
+  // Where tenants send rent by bank transfer. Shown to tenants on their charges.
+  bankName      String?
+  accountName   String?
+  accountNumber String?
+  members    Membership[]
+  properties Property[]
+  tenants    Tenant[]
+  documents  Document[]
+  reminders  Reminder[]
+}
+
+model Membership {
+  userId     String
+  landlordId String
+  role       Role     @default(OWNER)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  landlord   Landlord @relation(fields: [landlordId], references: [id], onDelete: Cascade)
+  @@id([userId, landlordId])
+  @@index([landlordId])
+}
+
+model Property {
+  id         String   @id @default(cuid())
+  landlordId String
+  landlord   Landlord @relation(fields: [landlordId], references: [id])
+  name       String
+  address    String   @db.Text
+  city       String
+  state      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  units      Unit[]
+  images     Image[]
+  @@unique([landlordId, id])
+}
+
+model Unit {
+  id           String          @id @default(cuid())
+  landlordId   String
+  propertyId   String
+  property     Property        @relation(fields: [landlordId, propertyId], references: [landlordId, id])
+  label        String
+  rentKobo     BigInt
+  frequency    Frequency       @default(YEARLY)
+  status       UnitStatus      @default(VACANT)
+  applications Application[]
+  leases       Lease[]
+  repairs      RepairRequest[]
+  images       Image[]
+  @@unique([landlordId, id])
+  @@unique([propertyId, label])
+}
+
+model Tenant {
+  id           String          @id @default(cuid())
+  landlordId   String
+  landlord     Landlord        @relation(fields: [landlordId], references: [id])
+  userId       String?
+  user         User?           @relation(fields: [userId], references: [id])
+  fullName     String
+  email        String
+  phone        String
+  applications Application[]
+  leases       Lease[]
+  payments     Payment[]
+  repairs      RepairRequest[]
+  @@unique([landlordId, id])
+  @@unique([landlordId, email])
+  @@index([userId])
+}
+
+model Application {
+  id         String            @id @default(cuid())
+  landlordId String
+  unitId     String
+  tenantId   String
+  unit       Unit              @relation(fields: [landlordId, unitId], references: [landlordId, id])
+  tenant     Tenant            @relation(fields: [landlordId, tenantId], references: [landlordId, id])
+  status     ApplicationStatus @default(PENDING)
+  note       String?           @db.Text
+  createdAt  DateTime          @default(now())
+  @@index([landlordId, status])
+}
+
+model Lease {
+  id           String      @id @default(cuid())
+  landlordId   String
+  unitId       String
+  tenantId     String
+  unit         Unit        @relation(fields: [landlordId, unitId], references: [landlordId, id])
+  tenant       Tenant      @relation(fields: [landlordId, tenantId], references: [landlordId, id])
+  // Set to unitId while ACTIVE, otherwise null. Unique = no double-booking.
+  activeUnitId String?     @unique
+  status       LeaseStatus @default(DRAFT)
+  startDate    DateTime    @db.Date
+  endDate      DateTime    @db.Date
+  rentKobo     BigInt
+  frequency    Frequency
+  charges      Charge[]
+  documents    Document[]
+  @@unique([landlordId, id])
+}
+
+model Charge {
+  id          String       @id @default(cuid())
+  landlordId  String
+  leaseId     String
+  lease       Lease        @relation(fields: [landlordId, leaseId], references: [landlordId, id])
+  description String
+  amountKobo  BigInt
+  dueDate     DateTime     @db.Date
+  status      ChargeStatus @default(DUE)
+  payments    Payment[]
+  @@unique([landlordId, id])
+  @@index([landlordId, status, dueDate])
+}
+
+model Payment {
+  id         String        @id @default(cuid())
+  landlordId String
+  tenantId   String
+  chargeId   String
+  tenant     Tenant        @relation(fields: [landlordId, tenantId], references: [landlordId, id])
+  charge     Charge        @relation(fields: [landlordId, chargeId], references: [landlordId, id])
+  amountKobo BigInt
+  method     PaymentMethod
+  status     PaymentStatus @default(PENDING)
+  reference  String?       @unique
+  proofUrl   String?       @db.Text
+  createdAt  DateTime      @default(now())
+  @@index([landlordId, status])
+}
+
+model RepairRequest {
+  id           String        @id @default(cuid())
+  landlordId   String
+  unitId       String
+  tenantId     String
+  unit         Unit          @relation(fields: [landlordId, unitId], references: [landlordId, id])
+  tenant       Tenant        @relation(fields: [landlordId, tenantId], references: [landlordId, id])
+  title        String
+  details      String        @db.Text
+  cause        FaultCause    @default(UNSURE)
+  status       RepairStatus  @default(OPEN)
+  // Shown to the tenant on their request.
+  landlordNote String?       @db.Text
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @updatedAt
+  photos       RepairPhoto[]
+  @@unique([landlordId, id])
+  @@index([landlordId, status])
+}
+
+model Document {
+  id               String       @id @default(cuid())
+  landlordId       String
+  landlord         Landlord     @relation(fields: [landlordId], references: [id])
+  leaseId          String?
+  lease            Lease?       @relation(fields: [landlordId, leaseId], references: [landlordId, id], onDelete: Restrict, onUpdate: Restrict)
+  name             String
+  // Holds the private storage key of the file (not a public link).
+  url              String       @db.Text
+  kind             DocumentKind @default(AGREEMENT)
+  contentType      String       @default("application/pdf")
+  sizeBytes        Int          @default(0)
+  // When true, the lease's tenant can open it from their portal.
+  sharedWithTenant Boolean      @default(true)
+  createdAt        DateTime     @default(now())
+  @@index([landlordId, leaseId])
+}
+
+model Reminder {
+  id         String   @id @default(cuid())
+  landlordId String
+  landlord   Landlord @relation(fields: [landlordId], references: [id])
+  // e.g. "rent-due:<chargeId>:7d" so the same reminder is never sent twice
+  dedupeKey  String   @unique
+  sentAt     DateTime @default(now())
+  @@index([landlordId])
+}
+
+// Photos of a property, or of one of its units when unitId is set.
+// The file itself lives in private object storage; only its key is kept here.
+model Image {
+  id          String   @id @default(cuid())
+  landlordId  String
+  propertyId  String
+  unitId      String?
+  property    Property @relation(fields: [landlordId, propertyId], references: [landlordId, id], onDelete: Cascade)
+  unit        Unit?    @relation(fields: [landlordId, unitId], references: [landlordId, id], onDelete: Cascade, onUpdate: Restrict)
+  storageKey  String   @unique
+  contentType String
+  sizeBytes   Int
+  isCover     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  @@index([landlordId, propertyId])
+  @@index([unitId])
+}
+
+// A photo of the fault. Kept in private storage; only the key is stored here. Limited to 3 per request.
+model RepairPhoto {
+  id         String        @id @default(cuid())
+  landlordId String
+  repairId   String
+  repair     RepairRequest @relation(fields: [landlordId, repairId], references: [landlordId, id], onDelete: Cascade)
+  storageKey String        @unique
+  sizeBytes  Int
+  createdAt  DateTime      @default(now())
+  @@index([landlordId, repairId])
+}
+
+// One notification for one person. Push and email are delivered from these same records.
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Which side it is for: "landlord" or "tenant". A person with both roles sees each in the right place.
+  audience  String    @default("landlord")
+  kind      String
+  title     String
+  body      String    @db.Text
+  // Where tapping it goes. Kept so push notifications can open the right page later.
+  href      String?
+  // Stops scheduled reminders being sent twice (e.g. "rent-due:<chargeId>:3d:<userId>").
+  dedupeKey String?   @unique
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  @@index([userId, readAt, createdAt])
+  @@index([userId, audience, readAt])
+}
+
+// One browser or phone that has agreed to receive push notifications for a person.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique @db.VarChar(512)
+  p256dh    String   @db.Text
+  auth      String   @db.Text
+  userAgent String?  @db.Text
+  createdAt DateTime @default(now())
+  @@index([userId])
+}
