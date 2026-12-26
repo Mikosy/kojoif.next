@@ -252,7 +252,6 @@ export type UnitOrderByWithRelationInput = {
   leases?: Prisma.LeaseOrderByRelationAggregateInput
   repairs?: Prisma.RepairRequestOrderByRelationAggregateInput
   images?: Prisma.ImageOrderByRelationAggregateInput
-  _relevance?: Prisma.UnitOrderByRelevanceInput
 }
 
 export type UnitWhereUniqueInput = Prisma.AtLeast<{
@@ -393,12 +392,6 @@ export type UnitListRelationFilter = {
 
 export type UnitOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type UnitOrderByRelevanceInput = {
-  fields: Prisma.UnitOrderByRelevanceFieldEnum | Prisma.UnitOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type UnitLandlordIdIdCompoundUniqueInput = {
@@ -1016,7 +1009,27 @@ export type UnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unit"]>
 
+export type UnitSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  propertyId?: boolean
+  label?: boolean
+  rentKobo?: boolean
+  frequency?: boolean
+  status?: boolean
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["unit"]>
 
+export type UnitSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  propertyId?: boolean
+  label?: boolean
+  rentKobo?: boolean
+  frequency?: boolean
+  status?: boolean
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["unit"]>
 
 export type UnitSelectScalar = {
   id?: boolean
@@ -1036,6 +1049,12 @@ export type UnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   repairs?: boolean | Prisma.Unit$repairsArgs<ExtArgs>
   images?: boolean | Prisma.Unit$imagesArgs<ExtArgs>
   _count?: boolean | Prisma.UnitCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UnitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+}
+export type UnitIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
 }
 
 export type $UnitPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1173,6 +1192,30 @@ export interface UnitDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends UnitCreateManyArgs>(args?: Prisma.SelectSubset<T, UnitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Units and returns the data saved in the database.
+   * @param {UnitCreateManyAndReturnArgs} args - Arguments to create many Units.
+   * @example
+   * // Create many Units
+   * const unit = await prisma.unit.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Units and only return the `id`
+   * const unitWithIdOnly = await prisma.unit.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends UnitCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UnitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Unit.
    * @param {UnitDeleteArgs} args - Arguments to delete one Unit.
    * @example
@@ -1235,6 +1278,36 @@ export interface UnitDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends UnitUpdateManyArgs>(args: Prisma.SelectSubset<T, UnitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Units and returns the data updated in the database.
+   * @param {UnitUpdateManyAndReturnArgs} args - Arguments to update many Units.
+   * @example
+   * // Update many Units
+   * const unit = await prisma.unit.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Units and only return the `id`
+   * const unitWithIdOnly = await prisma.unit.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends UnitUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UnitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Unit.
@@ -1674,6 +1747,29 @@ export type UnitCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * Unit createManyAndReturn
+ */
+export type UnitCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Unit
+   */
+  select?: Prisma.UnitSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Unit
+   */
+  omit?: Prisma.UnitOmit<ExtArgs> | null
+  /**
+   * The data used to create many Units.
+   */
+  data: Prisma.UnitCreateManyInput | Prisma.UnitCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UnitIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Unit update
  */
 export type UnitUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1715,6 +1811,36 @@ export type UnitUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Units to update.
    */
   limit?: number
+}
+
+/**
+ * Unit updateManyAndReturn
+ */
+export type UnitUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Unit
+   */
+  select?: Prisma.UnitSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Unit
+   */
+  omit?: Prisma.UnitOmit<ExtArgs> | null
+  /**
+   * The data used to update Units.
+   */
+  data: Prisma.XOR<Prisma.UnitUpdateManyMutationInput, Prisma.UnitUncheckedUpdateManyInput>
+  /**
+   * Filter which Units to update
+   */
+  where?: Prisma.UnitWhereInput
+  /**
+   * Limit how many Units to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UnitIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -277,7 +277,6 @@ export type LeaseOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   charges?: Prisma.ChargeOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
-  _relevance?: Prisma.LeaseOrderByRelevanceInput
 }
 
 export type LeaseWhereUniqueInput = Prisma.AtLeast<{
@@ -437,12 +436,6 @@ export type LeaseListRelationFilter = {
 
 export type LeaseOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type LeaseOrderByRelevanceInput = {
-  fields: Prisma.LeaseOrderByRelevanceFieldEnum | Prisma.LeaseOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type LeaseLandlordIdIdCompoundUniqueInput = {
@@ -1039,7 +1032,35 @@ export type LeaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   _count?: boolean | Prisma.LeaseCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["lease"]>
 
+export type LeaseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  activeUnitId?: boolean
+  status?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  rentKobo?: boolean
+  frequency?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["lease"]>
 
+export type LeaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  activeUnitId?: boolean
+  status?: boolean
+  startDate?: boolean
+  endDate?: boolean
+  rentKobo?: boolean
+  frequency?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["lease"]>
 
 export type LeaseSelectScalar = {
   id?: boolean
@@ -1061,6 +1082,14 @@ export type LeaseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   charges?: boolean | Prisma.Lease$chargesArgs<ExtArgs>
   documents?: boolean | Prisma.Lease$documentsArgs<ExtArgs>
   _count?: boolean | Prisma.LeaseCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type LeaseIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}
+export type LeaseIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
 
 export type $LeasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1200,6 +1229,30 @@ export interface LeaseDelegate<ExtArgs extends runtime.Types.Extensions.Internal
   createMany<T extends LeaseCreateManyArgs>(args?: Prisma.SelectSubset<T, LeaseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Leases and returns the data saved in the database.
+   * @param {LeaseCreateManyAndReturnArgs} args - Arguments to create many Leases.
+   * @example
+   * // Create many Leases
+   * const lease = await prisma.lease.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Leases and only return the `id`
+   * const leaseWithIdOnly = await prisma.lease.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends LeaseCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LeaseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeasePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Lease.
    * @param {LeaseDeleteArgs} args - Arguments to delete one Lease.
    * @example
@@ -1262,6 +1315,36 @@ export interface LeaseDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * 
    */
   updateMany<T extends LeaseUpdateManyArgs>(args: Prisma.SelectSubset<T, LeaseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Leases and returns the data updated in the database.
+   * @param {LeaseUpdateManyAndReturnArgs} args - Arguments to update many Leases.
+   * @example
+   * // Update many Leases
+   * const lease = await prisma.lease.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Leases and only return the `id`
+   * const leaseWithIdOnly = await prisma.lease.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends LeaseUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LeaseUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeasePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Lease.
@@ -1703,6 +1786,29 @@ export type LeaseCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Lease createManyAndReturn
+ */
+export type LeaseCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lease
+   */
+  select?: Prisma.LeaseSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lease
+   */
+  omit?: Prisma.LeaseOmit<ExtArgs> | null
+  /**
+   * The data used to create many Leases.
+   */
+  data: Prisma.LeaseCreateManyInput | Prisma.LeaseCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaseIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Lease update
  */
 export type LeaseUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1744,6 +1850,36 @@ export type LeaseUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Leases to update.
    */
   limit?: number
+}
+
+/**
+ * Lease updateManyAndReturn
+ */
+export type LeaseUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Lease
+   */
+  select?: Prisma.LeaseSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Lease
+   */
+  omit?: Prisma.LeaseOmit<ExtArgs> | null
+  /**
+   * The data used to update Leases.
+   */
+  data: Prisma.XOR<Prisma.LeaseUpdateManyMutationInput, Prisma.LeaseUncheckedUpdateManyInput>
+  /**
+   * Filter which Leases to update
+   */
+  where?: Prisma.LeaseWhereInput
+  /**
+   * Limit how many Leases to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LeaseIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

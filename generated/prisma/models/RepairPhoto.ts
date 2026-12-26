@@ -235,7 +235,6 @@ export type RepairPhotoOrderByWithRelationInput = {
   sizeBytes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   repair?: Prisma.RepairRequestOrderByWithRelationInput
-  _relevance?: Prisma.RepairPhotoOrderByRelevanceInput
 }
 
 export type RepairPhotoWhereUniqueInput = Prisma.AtLeast<{
@@ -344,12 +343,6 @@ export type RepairPhotoListRelationFilter = {
 
 export type RepairPhotoOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type RepairPhotoOrderByRelevanceInput = {
-  fields: Prisma.RepairPhotoOrderByRelevanceFieldEnum | Prisma.RepairPhotoOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type RepairPhotoCountOrderByAggregateInput = {
@@ -521,7 +514,25 @@ export type RepairPhotoSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["repairPhoto"]>
 
+export type RepairPhotoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  repairId?: boolean
+  storageKey?: boolean
+  sizeBytes?: boolean
+  createdAt?: boolean
+  repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["repairPhoto"]>
 
+export type RepairPhotoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  repairId?: boolean
+  storageKey?: boolean
+  sizeBytes?: boolean
+  createdAt?: boolean
+  repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["repairPhoto"]>
 
 export type RepairPhotoSelectScalar = {
   id?: boolean
@@ -534,6 +545,12 @@ export type RepairPhotoSelectScalar = {
 
 export type RepairPhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "landlordId" | "repairId" | "storageKey" | "sizeBytes" | "createdAt", ExtArgs["result"]["repairPhoto"]>
 export type RepairPhotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
+}
+export type RepairPhotoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
+}
+export type RepairPhotoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   repair?: boolean | Prisma.RepairRequestDefaultArgs<ExtArgs>
 }
 
@@ -667,6 +684,30 @@ export interface RepairPhotoDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends RepairPhotoCreateManyArgs>(args?: Prisma.SelectSubset<T, RepairPhotoCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many RepairPhotos and returns the data saved in the database.
+   * @param {RepairPhotoCreateManyAndReturnArgs} args - Arguments to create many RepairPhotos.
+   * @example
+   * // Create many RepairPhotos
+   * const repairPhoto = await prisma.repairPhoto.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many RepairPhotos and only return the `id`
+   * const repairPhotoWithIdOnly = await prisma.repairPhoto.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends RepairPhotoCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, RepairPhotoCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairPhotoPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a RepairPhoto.
    * @param {RepairPhotoDeleteArgs} args - Arguments to delete one RepairPhoto.
    * @example
@@ -729,6 +770,36 @@ export interface RepairPhotoDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends RepairPhotoUpdateManyArgs>(args: Prisma.SelectSubset<T, RepairPhotoUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more RepairPhotos and returns the data updated in the database.
+   * @param {RepairPhotoUpdateManyAndReturnArgs} args - Arguments to update many RepairPhotos.
+   * @example
+   * // Update many RepairPhotos
+   * const repairPhoto = await prisma.repairPhoto.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more RepairPhotos and only return the `id`
+   * const repairPhotoWithIdOnly = await prisma.repairPhoto.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends RepairPhotoUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, RepairPhotoUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairPhotoPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one RepairPhoto.
@@ -1163,6 +1234,29 @@ export type RepairPhotoCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * RepairPhoto createManyAndReturn
+ */
+export type RepairPhotoCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairPhoto
+   */
+  select?: Prisma.RepairPhotoSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairPhoto
+   */
+  omit?: Prisma.RepairPhotoOmit<ExtArgs> | null
+  /**
+   * The data used to create many RepairPhotos.
+   */
+  data: Prisma.RepairPhotoCreateManyInput | Prisma.RepairPhotoCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairPhotoIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * RepairPhoto update
  */
 export type RepairPhotoUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1204,6 +1298,36 @@ export type RepairPhotoUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many RepairPhotos to update.
    */
   limit?: number
+}
+
+/**
+ * RepairPhoto updateManyAndReturn
+ */
+export type RepairPhotoUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairPhoto
+   */
+  select?: Prisma.RepairPhotoSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairPhoto
+   */
+  omit?: Prisma.RepairPhotoOmit<ExtArgs> | null
+  /**
+   * The data used to update RepairPhotos.
+   */
+  data: Prisma.XOR<Prisma.RepairPhotoUpdateManyMutationInput, Prisma.RepairPhotoUncheckedUpdateManyInput>
+  /**
+   * Filter which RepairPhotos to update
+   */
+  where?: Prisma.RepairPhotoWhereInput
+  /**
+   * Limit how many RepairPhotos to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairPhotoIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

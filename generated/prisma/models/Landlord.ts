@@ -218,7 +218,6 @@ export type LandlordOrderByWithRelationInput = {
   tenants?: Prisma.TenantOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
   reminders?: Prisma.ReminderOrderByRelationAggregateInput
-  _relevance?: Prisma.LandlordOrderByRelevanceInput
 }
 
 export type LandlordWhereUniqueInput = Prisma.AtLeast<{
@@ -353,12 +352,6 @@ export type LandlordUncheckedUpdateManyInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   accountNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-}
-
-export type LandlordOrderByRelevanceInput = {
-  fields: Prisma.LandlordOrderByRelevanceFieldEnum | Prisma.LandlordOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type LandlordCountOrderByAggregateInput = {
@@ -909,7 +902,25 @@ export type LandlordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   _count?: boolean | Prisma.LandlordCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["landlord"]>
 
+export type LandlordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  name?: boolean
+  slug?: boolean
+  createdAt?: boolean
+  bankName?: boolean
+  accountName?: boolean
+  accountNumber?: boolean
+}, ExtArgs["result"]["landlord"]>
 
+export type LandlordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  name?: boolean
+  slug?: boolean
+  createdAt?: boolean
+  bankName?: boolean
+  accountName?: boolean
+  accountNumber?: boolean
+}, ExtArgs["result"]["landlord"]>
 
 export type LandlordSelectScalar = {
   id?: boolean
@@ -930,6 +941,8 @@ export type LandlordInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   reminders?: boolean | Prisma.Landlord$remindersArgs<ExtArgs>
   _count?: boolean | Prisma.LandlordCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type LandlordIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type LandlordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $LandlordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Landlord"
@@ -1066,6 +1079,30 @@ export interface LandlordDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends LandlordCreateManyArgs>(args?: Prisma.SelectSubset<T, LandlordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Landlords and returns the data saved in the database.
+   * @param {LandlordCreateManyAndReturnArgs} args - Arguments to create many Landlords.
+   * @example
+   * // Create many Landlords
+   * const landlord = await prisma.landlord.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Landlords and only return the `id`
+   * const landlordWithIdOnly = await prisma.landlord.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends LandlordCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, LandlordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LandlordPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Landlord.
    * @param {LandlordDeleteArgs} args - Arguments to delete one Landlord.
    * @example
@@ -1128,6 +1165,36 @@ export interface LandlordDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends LandlordUpdateManyArgs>(args: Prisma.SelectSubset<T, LandlordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Landlords and returns the data updated in the database.
+   * @param {LandlordUpdateManyAndReturnArgs} args - Arguments to update many Landlords.
+   * @example
+   * // Update many Landlords
+   * const landlord = await prisma.landlord.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Landlords and only return the `id`
+   * const landlordWithIdOnly = await prisma.landlord.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends LandlordUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, LandlordUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LandlordPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Landlord.
@@ -1567,6 +1634,25 @@ export type LandlordCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Landlord createManyAndReturn
+ */
+export type LandlordCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Landlord
+   */
+  select?: Prisma.LandlordSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Landlord
+   */
+  omit?: Prisma.LandlordOmit<ExtArgs> | null
+  /**
+   * The data used to create many Landlords.
+   */
+  data: Prisma.LandlordCreateManyInput | Prisma.LandlordCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * Landlord update
  */
 export type LandlordUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1596,6 +1682,32 @@ export type LandlordUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
  * Landlord updateMany
  */
 export type LandlordUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update Landlords.
+   */
+  data: Prisma.XOR<Prisma.LandlordUpdateManyMutationInput, Prisma.LandlordUncheckedUpdateManyInput>
+  /**
+   * Filter which Landlords to update
+   */
+  where?: Prisma.LandlordWhereInput
+  /**
+   * Limit how many Landlords to update.
+   */
+  limit?: number
+}
+
+/**
+ * Landlord updateManyAndReturn
+ */
+export type LandlordUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Landlord
+   */
+  select?: Prisma.LandlordSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Landlord
+   */
+  omit?: Prisma.LandlordOmit<ExtArgs> | null
   /**
    * The data used to update Landlords.
    */

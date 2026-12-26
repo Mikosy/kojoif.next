@@ -183,7 +183,6 @@ export type ReminderOrderByWithRelationInput = {
   dedupeKey?: Prisma.SortOrder
   sentAt?: Prisma.SortOrder
   landlord?: Prisma.LandlordOrderByWithRelationInput
-  _relevance?: Prisma.ReminderOrderByRelevanceInput
 }
 
 export type ReminderWhereUniqueInput = Prisma.AtLeast<{
@@ -273,12 +272,6 @@ export type ReminderListRelationFilter = {
 
 export type ReminderOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type ReminderOrderByRelevanceInput = {
-  fields: Prisma.ReminderOrderByRelevanceFieldEnum | Prisma.ReminderOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ReminderCountOrderByAggregateInput = {
@@ -426,7 +419,21 @@ export type ReminderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reminder"]>
 
+export type ReminderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  dedupeKey?: boolean
+  sentAt?: boolean
+  landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["reminder"]>
 
+export type ReminderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  dedupeKey?: boolean
+  sentAt?: boolean
+  landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["reminder"]>
 
 export type ReminderSelectScalar = {
   id?: boolean
@@ -437,6 +444,12 @@ export type ReminderSelectScalar = {
 
 export type ReminderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "landlordId" | "dedupeKey" | "sentAt", ExtArgs["result"]["reminder"]>
 export type ReminderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+}
+export type ReminderIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+}
+export type ReminderIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   landlord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
 }
 
@@ -568,6 +581,30 @@ export interface ReminderDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends ReminderCreateManyArgs>(args?: Prisma.SelectSubset<T, ReminderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Reminders and returns the data saved in the database.
+   * @param {ReminderCreateManyAndReturnArgs} args - Arguments to create many Reminders.
+   * @example
+   * // Create many Reminders
+   * const reminder = await prisma.reminder.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Reminders and only return the `id`
+   * const reminderWithIdOnly = await prisma.reminder.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ReminderCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ReminderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Reminder.
    * @param {ReminderDeleteArgs} args - Arguments to delete one Reminder.
    * @example
@@ -630,6 +667,36 @@ export interface ReminderDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends ReminderUpdateManyArgs>(args: Prisma.SelectSubset<T, ReminderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Reminders and returns the data updated in the database.
+   * @param {ReminderUpdateManyAndReturnArgs} args - Arguments to update many Reminders.
+   * @example
+   * // Update many Reminders
+   * const reminder = await prisma.reminder.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Reminders and only return the `id`
+   * const reminderWithIdOnly = await prisma.reminder.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ReminderUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ReminderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Reminder.
@@ -1062,6 +1129,29 @@ export type ReminderCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Reminder createManyAndReturn
+ */
+export type ReminderCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reminder
+   */
+  select?: Prisma.ReminderSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reminder
+   */
+  omit?: Prisma.ReminderOmit<ExtArgs> | null
+  /**
+   * The data used to create many Reminders.
+   */
+  data: Prisma.ReminderCreateManyInput | Prisma.ReminderCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Reminder update
  */
 export type ReminderUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1103,6 +1193,36 @@ export type ReminderUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Reminders to update.
    */
   limit?: number
+}
+
+/**
+ * Reminder updateManyAndReturn
+ */
+export type ReminderUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Reminder
+   */
+  select?: Prisma.ReminderSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Reminder
+   */
+  omit?: Prisma.ReminderOmit<ExtArgs> | null
+  /**
+   * The data used to update Reminders.
+   */
+  data: Prisma.XOR<Prisma.ReminderUpdateManyMutationInput, Prisma.ReminderUncheckedUpdateManyInput>
+  /**
+   * Filter which Reminders to update
+   */
+  where?: Prisma.ReminderWhereInput
+  /**
+   * Limit how many Reminders to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReminderIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

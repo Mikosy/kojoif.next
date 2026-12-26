@@ -264,7 +264,6 @@ export type ImageOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   property?: Prisma.PropertyOrderByWithRelationInput
   unit?: Prisma.UnitOrderByWithRelationInput
-  _relevance?: Prisma.ImageOrderByRelevanceInput
 }
 
 export type ImageWhereUniqueInput = Prisma.AtLeast<{
@@ -403,12 +402,6 @@ export type ImageListRelationFilter = {
 
 export type ImageOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type ImageOrderByRelevanceInput = {
-  fields: Prisma.ImageOrderByRelevanceFieldEnum | Prisma.ImageOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ImageCountOrderByAggregateInput = {
@@ -742,7 +735,33 @@ export type ImageSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
 }, ExtArgs["result"]["image"]>
 
+export type ImageSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  propertyId?: boolean
+  unitId?: boolean
+  storageKey?: boolean
+  contentType?: boolean
+  sizeBytes?: boolean
+  isCover?: boolean
+  createdAt?: boolean
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
+}, ExtArgs["result"]["image"]>
 
+export type ImageSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  propertyId?: boolean
+  unitId?: boolean
+  storageKey?: boolean
+  contentType?: boolean
+  sizeBytes?: boolean
+  isCover?: boolean
+  createdAt?: boolean
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
+}, ExtArgs["result"]["image"]>
 
 export type ImageSelectScalar = {
   id?: boolean
@@ -758,6 +777,14 @@ export type ImageSelectScalar = {
 
 export type ImageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "landlordId" | "propertyId" | "unitId" | "storageKey" | "contentType" | "sizeBytes" | "isCover" | "createdAt", ExtArgs["result"]["image"]>
 export type ImageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
+}
+export type ImageIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
+  unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
+}
+export type ImageIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   unit?: boolean | Prisma.Image$unitArgs<ExtArgs>
 }
@@ -896,6 +923,30 @@ export interface ImageDelegate<ExtArgs extends runtime.Types.Extensions.Internal
   createMany<T extends ImageCreateManyArgs>(args?: Prisma.SelectSubset<T, ImageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Images and returns the data saved in the database.
+   * @param {ImageCreateManyAndReturnArgs} args - Arguments to create many Images.
+   * @example
+   * // Create many Images
+   * const image = await prisma.image.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Images and only return the `id`
+   * const imageWithIdOnly = await prisma.image.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ImageCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ImageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Image.
    * @param {ImageDeleteArgs} args - Arguments to delete one Image.
    * @example
@@ -958,6 +1009,36 @@ export interface ImageDelegate<ExtArgs extends runtime.Types.Extensions.Internal
    * 
    */
   updateMany<T extends ImageUpdateManyArgs>(args: Prisma.SelectSubset<T, ImageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Images and returns the data updated in the database.
+   * @param {ImageUpdateManyAndReturnArgs} args - Arguments to update many Images.
+   * @example
+   * // Update many Images
+   * const image = await prisma.image.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Images and only return the `id`
+   * const imageWithIdOnly = await prisma.image.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ImageUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ImageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ImagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Image.
@@ -1396,6 +1477,29 @@ export type ImageCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Image createManyAndReturn
+ */
+export type ImageCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Image
+   */
+  select?: Prisma.ImageSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Image
+   */
+  omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * The data used to create many Images.
+   */
+  data: Prisma.ImageCreateManyInput | Prisma.ImageCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Image update
  */
 export type ImageUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1437,6 +1541,36 @@ export type ImageUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Limit how many Images to update.
    */
   limit?: number
+}
+
+/**
+ * Image updateManyAndReturn
+ */
+export type ImageUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Image
+   */
+  select?: Prisma.ImageSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Image
+   */
+  omit?: Prisma.ImageOmit<ExtArgs> | null
+  /**
+   * The data used to update Images.
+   */
+  data: Prisma.XOR<Prisma.ImageUpdateManyMutationInput, Prisma.ImageUncheckedUpdateManyInput>
+  /**
+   * Filter which Images to update
+   */
+  where?: Prisma.ImageWhereInput
+  /**
+   * Limit how many Images to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ImageIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

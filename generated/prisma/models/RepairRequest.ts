@@ -250,7 +250,6 @@ export type RepairRequestOrderByWithRelationInput = {
   unit?: Prisma.UnitOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
   photos?: Prisma.RepairPhotoOrderByRelationAggregateInput
-  _relevance?: Prisma.RepairRequestOrderByRelevanceInput
 }
 
 export type RepairRequestWhereUniqueInput = Prisma.AtLeast<{
@@ -413,12 +412,6 @@ export type RepairRequestListRelationFilter = {
 
 export type RepairRequestOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type RepairRequestOrderByRelevanceInput = {
-  fields: Prisma.RepairRequestOrderByRelevanceFieldEnum | Prisma.RepairRequestOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type RepairRequestLandlordIdIdCompoundUniqueInput = {
@@ -919,7 +912,37 @@ export type RepairRequestSelect<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.RepairRequestCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["repairRequest"]>
 
+export type RepairRequestSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  title?: boolean
+  details?: boolean
+  cause?: boolean
+  status?: boolean
+  landlordNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["repairRequest"]>
 
+export type RepairRequestSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  title?: boolean
+  details?: boolean
+  cause?: boolean
+  status?: boolean
+  landlordNote?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["repairRequest"]>
 
 export type RepairRequestSelectScalar = {
   id?: boolean
@@ -941,6 +964,14 @@ export type RepairRequestInclude<ExtArgs extends runtime.Types.Extensions.Intern
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   photos?: boolean | Prisma.RepairRequest$photosArgs<ExtArgs>
   _count?: boolean | Prisma.RepairRequestCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type RepairRequestIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}
+export type RepairRequestIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
 
 export type $RepairRequestPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1080,6 +1111,30 @@ export interface RepairRequestDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends RepairRequestCreateManyArgs>(args?: Prisma.SelectSubset<T, RepairRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many RepairRequests and returns the data saved in the database.
+   * @param {RepairRequestCreateManyAndReturnArgs} args - Arguments to create many RepairRequests.
+   * @example
+   * // Create many RepairRequests
+   * const repairRequest = await prisma.repairRequest.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many RepairRequests and only return the `id`
+   * const repairRequestWithIdOnly = await prisma.repairRequest.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends RepairRequestCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, RepairRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a RepairRequest.
    * @param {RepairRequestDeleteArgs} args - Arguments to delete one RepairRequest.
    * @example
@@ -1142,6 +1197,36 @@ export interface RepairRequestDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends RepairRequestUpdateManyArgs>(args: Prisma.SelectSubset<T, RepairRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more RepairRequests and returns the data updated in the database.
+   * @param {RepairRequestUpdateManyAndReturnArgs} args - Arguments to update many RepairRequests.
+   * @example
+   * // Update many RepairRequests
+   * const repairRequest = await prisma.repairRequest.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more RepairRequests and only return the `id`
+   * const repairRequestWithIdOnly = await prisma.repairRequest.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends RepairRequestUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, RepairRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RepairRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one RepairRequest.
@@ -1583,6 +1668,29 @@ export type RepairRequestCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
+ * RepairRequest createManyAndReturn
+ */
+export type RepairRequestCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairRequest
+   */
+  select?: Prisma.RepairRequestSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairRequest
+   */
+  omit?: Prisma.RepairRequestOmit<ExtArgs> | null
+  /**
+   * The data used to create many RepairRequests.
+   */
+  data: Prisma.RepairRequestCreateManyInput | Prisma.RepairRequestCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairRequestIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * RepairRequest update
  */
 export type RepairRequestUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1624,6 +1732,36 @@ export type RepairRequestUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many RepairRequests to update.
    */
   limit?: number
+}
+
+/**
+ * RepairRequest updateManyAndReturn
+ */
+export type RepairRequestUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RepairRequest
+   */
+  select?: Prisma.RepairRequestSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RepairRequest
+   */
+  omit?: Prisma.RepairRequestOmit<ExtArgs> | null
+  /**
+   * The data used to update RepairRequests.
+   */
+  data: Prisma.XOR<Prisma.RepairRequestUpdateManyMutationInput, Prisma.RepairRequestUncheckedUpdateManyInput>
+  /**
+   * Filter which RepairRequests to update
+   */
+  where?: Prisma.RepairRequestWhereInput
+  /**
+   * Limit how many RepairRequests to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RepairRequestIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

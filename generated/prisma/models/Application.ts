@@ -212,7 +212,6 @@ export type ApplicationOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   unit?: Prisma.UnitOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
-  _relevance?: Prisma.ApplicationOrderByRelevanceInput
 }
 
 export type ApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -329,12 +328,6 @@ export type ApplicationListRelationFilter = {
 
 export type ApplicationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type ApplicationOrderByRelevanceInput = {
-  fields: Prisma.ApplicationOrderByRelevanceFieldEnum | Prisma.ApplicationOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ApplicationCountOrderByAggregateInput = {
@@ -630,7 +623,29 @@ export type ApplicationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["application"]>
 
+export type ApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  status?: boolean
+  note?: boolean
+  createdAt?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["application"]>
 
+export type ApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  landlordId?: boolean
+  unitId?: boolean
+  tenantId?: boolean
+  status?: boolean
+  note?: boolean
+  createdAt?: boolean
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["application"]>
 
 export type ApplicationSelectScalar = {
   id?: boolean
@@ -644,6 +659,14 @@ export type ApplicationSelectScalar = {
 
 export type ApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "landlordId" | "unitId" | "tenantId" | "status" | "note" | "createdAt", ExtArgs["result"]["application"]>
 export type ApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}
+export type ApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
+}
+export type ApplicationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   unit?: boolean | Prisma.UnitDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
 }
@@ -780,6 +803,30 @@ export interface ApplicationDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends ApplicationCreateManyArgs>(args?: Prisma.SelectSubset<T, ApplicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many Applications and returns the data saved in the database.
+   * @param {ApplicationCreateManyAndReturnArgs} args - Arguments to create many Applications.
+   * @example
+   * // Create many Applications
+   * const application = await prisma.application.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many Applications and only return the `id`
+   * const applicationWithIdOnly = await prisma.application.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ApplicationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ApplicationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a Application.
    * @param {ApplicationDeleteArgs} args - Arguments to delete one Application.
    * @example
@@ -842,6 +889,36 @@ export interface ApplicationDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends ApplicationUpdateManyArgs>(args: Prisma.SelectSubset<T, ApplicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more Applications and returns the data updated in the database.
+   * @param {ApplicationUpdateManyAndReturnArgs} args - Arguments to update many Applications.
+   * @example
+   * // Update many Applications
+   * const application = await prisma.application.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more Applications and only return the `id`
+   * const applicationWithIdOnly = await prisma.application.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ApplicationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ApplicationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ApplicationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Application.
@@ -1278,6 +1355,29 @@ export type ApplicationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * Application createManyAndReturn
+ */
+export type ApplicationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Application
+   */
+  select?: Prisma.ApplicationSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Application
+   */
+  omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * The data used to create many Applications.
+   */
+  data: Prisma.ApplicationCreateManyInput | Prisma.ApplicationCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * Application update
  */
 export type ApplicationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1319,6 +1419,36 @@ export type ApplicationUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Applications to update.
    */
   limit?: number
+}
+
+/**
+ * Application updateManyAndReturn
+ */
+export type ApplicationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Application
+   */
+  select?: Prisma.ApplicationSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the Application
+   */
+  omit?: Prisma.ApplicationOmit<ExtArgs> | null
+  /**
+   * The data used to update Applications.
+   */
+  data: Prisma.XOR<Prisma.ApplicationUpdateManyMutationInput, Prisma.ApplicationUncheckedUpdateManyInput>
+  /**
+   * Filter which Applications to update
+   */
+  where?: Prisma.ApplicationWhereInput
+  /**
+   * Limit how many Applications to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ApplicationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
