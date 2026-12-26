@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Building2, FileText, Wallet, Wrench } from "lucide-react";
-import { Logo } from "@/components/brand/logo";
+import { Logo } from "@/app/components/brand/logo";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
